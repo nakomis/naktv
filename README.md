@@ -99,10 +99,10 @@ TV's own user agent). That rules some things out:
   `null`, and Chromium refuses module scripts from a null origin. The bundle is
   built as one IIFE, and a small Vite plugin turns the tags into a classic
   `<script defer>`. The symptom when this goes wrong is a black screen.
-- **Leia's IP, not `leia.local`.** webOS doesn't reliably resolve mDNS.
+- **IPs, not `.local` names.** webOS doesn't reliably resolve mDNS.
 - **A cleartext LAN port for the camera.** The `*.home.nakomis.com` vhosts need
   an mTLS client certificate, which a sideloaded app cannot present, so
-  mjpg-streamer is exposed on Leia at `:8090` for the LAN only.
+  mjpg-streamer is exposed on Mace at `:9151` for the LAN only (Leia's `:8090` until Nov 2026).
 
 ## Setting up the TV
 

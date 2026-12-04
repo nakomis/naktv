@@ -1,7 +1,7 @@
 // Every deployment-specific value lives here.
 //
-// The camera is a Logitech C922 on Leia, served by mjpg-streamer inside the
-// OctoPrint container, LAN-only on host port 8090 (8080 is scrutiny's). The
+// The camera is a Logitech C922 on Mace (Leia's until Nov 2026), served by
+// mjpg-streamer inside the OctoPrint container, LAN-only on host port 9151. The
 // *.home.nakomis.com vhosts demand an mTLS client certificate, which a
 // sideloaded webOS app cannot present, so the app goes direct.
 //
@@ -15,7 +15,7 @@
 import secrets from './secrets.json';
 import { getSettings } from './settings';
 
-const LEIA = 'http://172.29.0.32:8090';
+const PRINTER_CAM = 'http://172.29.0.3:9151';
 // cthulhu's camera service — the Elegoo Mars 5 Ultra's MJPEG fallback.
 // On Rey since the CTHU-18 cutover, so it now happens to share a host with
 // go2rtc. Still pinned rather than following the go2rtcHost setting, because
@@ -110,8 +110,8 @@ const VIDEO_TUNING = {
 export const CONFIG = {
   printerCam: {
     streamName: 'printer_av',
-    streamUrl: `${LEIA}/?action=stream`,
-    snapshotUrl: `${LEIA}/?action=snapshot`,
+    streamUrl: `${PRINTER_CAM}/?action=stream`,
+    snapshotUrl: `${PRINTER_CAM}/?action=snapshot`,
     reconnectDelayMs: 2000,
     /** Consecutive stream failures before dropping to snapshot polling. */
     maxStreamFailures: 5,
@@ -152,7 +152,7 @@ export const CONFIG = {
    * and the overlay reports itself unconfigured rather than failing obscurely.
    */
   octoPrint: {
-    baseUrl: 'https://octoprint.home.nakomis.com',
+    baseUrl: 'https://3d.home.nakomis.com',
     apiKey: secrets.octoprintApiKey,
     /** Temperatures move slowly; this is frequent enough to feel live. */
     pollIntervalMs: 5000,
