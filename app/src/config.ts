@@ -146,9 +146,10 @@ export const CONFIG = {
    * certificate — OctoPrint answers an `X-Api-Key` directly, and CORS from the
    * app's origin is permitted. Verified on the B3.
    *
-   * The key is populated into `secrets.json` by `scripts/set-config.sh` from
-   * SSM `/octoprint/api-key`, the same parameter Ansible templates into
-   * OctoPrint itself. A build without AWS credentials keeps the placeholder,
+   * The key is NakTV's own OctoPrint application key, populated into
+   * `secrets.json` by `scripts/set-config.sh` from SSM
+   * `/octoprint/app-keys/naktv`, the parameter mace's Ansible merges into
+   * OctoPrint's application keys. A build without AWS credentials keeps the placeholder,
    * and the overlay reports itself unconfigured rather than failing obscurely.
    */
   octoPrint: {

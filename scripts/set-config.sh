@@ -2,10 +2,12 @@
 # Populate app/src/secrets.json from SSM, following the pattern used across the
 # estate (see nakom.is/set-config.sh, nakostat/web/scripts/set-config.sh).
 #
-# The only secret the app needs is OctoPrint's API key, which already lives at
-# SSM /octoprint/api-key — the same parameter Leia's Ansible templates into
-# OctoPrint's own users.yaml. Rebuild Leia from scratch and the key is
-# unchanged, so this stays reproducible rather than something clicked in a UI.
+# The only secret the app needs is NakTV's OctoPrint application key, which
+# lives at SSM /octoprint/app-keys/naktv — the parameter mace's Ansible
+# generates and merges into OctoPrint's appkeys (keys.yaml). Rebuild mace from
+# scratch and the key is unchanged, so this stays reproducible rather than
+# something clicked in a UI. (It used the global /octoprint/api-key until
+# Dec 2026; OctoPrint 2.1 drops global keys.)
 #
 # Run by `prebuild`, so a plain `pnpm run build` does the right thing:
 #   - no secrets.json           -> created from the committed template
@@ -27,7 +29,7 @@ PLACEHOLDER='<OCTOPRINT_API_KEY>'
 # an ambient AWS_PROFILE reads the wrong account and reports "no credentials",
 # which sends you looking at SSO rather than at the account.
 : "${OCTOPRINT_AWS_PROFILE:=nakom.is-admin}"
-: "${OCTOPRINT_KEY_PARAM:=/octoprint/api-key}"
+: "${OCTOPRINT_KEY_PARAM:=/octoprint/app-keys/naktv}"
 
 force=0
 [[ ${1:-} == --force ]] && force=1
