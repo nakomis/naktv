@@ -84,7 +84,7 @@ export function App({ tabs = TABS, onExit = () => window.close() }: AppProps) {
     if (active) saveLastTab(active.id);
   }, [active]);
   return (
-    <div className="shell">
+    <div className={strip.visible ? 'shell strip-visible' : 'shell'}>
       <TabStrip tabs={tabs} activeIndex={activeIndex} visible={strip.visible} onSelect={select} />
       {active && (
         <main

@@ -17,6 +17,9 @@
   --tab-active-fg: #0a0a0a;
   --live: #d33;
   --fade: 300ms ease;
+  /* Fixed so the print overlays know how far to move down while the strip is
+     up (see .strip-visible .print-overlay below). */
+  --strip-height: 10vh;
   font-family: "LG Smart UI", "Helvetica Neue", Arial, sans-serif;
   color: var(--fg);
   background: var(--bg);
@@ -54,10 +57,12 @@ body {
   left: 0;
   right: 0;
   z-index: 10;
+  box-sizing: border-box;
+  height: var(--strip-height);
   display: flex;
   align-items: center;
   gap: 1.5vh;
-  padding: 2.2vh 3vh;
+  padding: 0 3vh;
   background: linear-gradient(var(--strip-bg), transparent);
   transition:
     opacity var(--fade),
@@ -254,6 +259,14 @@ body {
     rgba(0, 0, 0, 0) 100%
   );
   pointer-events: none;
+  transition: transform var(--fade);
+}
+
+/* While the tab strip is up, slide the overlay down beneath it rather than
+   letting the job name and timings sit behind the logo and tabs. It slides
+   back up as the strip fades, on the same timing. */
+.strip-visible .print-overlay {
+  transform: translateY(var(--strip-height));
 }
 
 .print-overlay-job,
