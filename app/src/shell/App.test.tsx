@@ -54,6 +54,14 @@ describe('App', () => {
     expect(strip()).not.toHaveClass('hidden');
   });
 
+  it('marks the shell while the strip is up, so overlays can move out from under it', () => {
+    render(<App tabs={tabs} />);
+    const shell = document.querySelector('.shell');
+    expect(shell).toHaveClass('strip-visible');
+    act(() => vi.advanceTimersByTime(CONFIG.stripHideDelayMs));
+    expect(shell).not.toHaveClass('strip-visible');
+  });
+
   it('fades the strip after the idle delay', () => {
     render(<App tabs={tabs} />);
     act(() => vi.advanceTimersByTime(CONFIG.stripHideDelayMs));
